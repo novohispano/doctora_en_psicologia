@@ -1,5 +1,2 @@
-.bundle
-.cache
+# Archivos que macOS crea en cada carpeta (Finder). No son parte del sitio.
 .DS_Store
-.sass-cache
-build/

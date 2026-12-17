@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dra. Myrna Estela Rosas Uribe, psicóloga · Terapia en línea</title>
+  <meta name="description" content="Psicóloga con doctorado (UANL) y más de 30 años de práctica. Terapia en línea: ansiedad, depresión, duelo, pareja y familia. Enfoque cognitivo conductual.">
+  <link rel="canonical" href="https://www.doctoraenpsicologia.com/">
+  <!-- Google Search Console ownership check for this host. Same token the Wix site served; keep it, or the
+       Search Console property loses verification. The token is public by design. -->
+  <meta name="google-site-verification" content="rE2EDi5j5RAR-1QZIWAjYAJ4imJv6pKc2gsSUjS86x4">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Dra. Myrna Estela Rosas Uribe · Doctora en Psicología">
+  <meta property="og:description" content="Psicoterapia en línea en sesiones de 75 minutos, con una Doctora en Psicología. Agenda por WhatsApp.">
+  <!-- Share card: WhatsApp needs absolute URLs. The card carries no price, because apps cache it. -->
+  <meta property="og:url" content="https://www.doctoraenpsicologia.com/">
+  <meta property="og:image" content="https://www.doctoraenpsicologia.com/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Retrato de la Dra. Myrna Estela Rosas Uribe junto a su nombre">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Structured data for search engines. Every fact here is visible on the page. On purpose it carries no
+       street address (not cleared for publication), no price (the visible price depends on the visitor's
+       country, and markup must match what the visitor sees) and no ratings or reviews. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://www.doctoraenpsicologia.com/#persona",
+        "name": "Myrna Estela Rosas Uribe",
+        "honorificPrefix": "Dra.",
+        "jobTitle": "Psicóloga",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universidad Autónoma de Nuevo León (UANL)"
+        },
+        "knowsAbout": [
+          "Terapia Cognitivo Conductual",
+          "Terapia Breve",
+          "EMDR",
+          "Hipnosis Ericksoniana",
+          "Modificación de Conducta"
+        ],
+        "telephone": "+52 81 1177 8185",
+        "image": "https://www.doctoraenpsicologia.com/img/portrait-tall-1200.jpg",
+        "url": "https://www.doctoraenpsicologia.com/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.doctoraenpsicologia.com/#sitio",
+        "name": "Dra. Myrna Estela Rosas Uribe",
+        "url": "https://www.doctoraenpsicologia.com/",
+        "inLanguage": "es-MX",
+        "publisher": { "@id": "https://www.doctoraenpsicologia.com/#persona" }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="icon" href="favicon-96.png" sizes="96x96" type="image/png">
+  <link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- Keeps the footer WhatsApp number plain text on iOS; tel: links are explicit. -->
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#fbf8f3">
+  <!-- Currency. Inline and in <head> on purpose: it sets <html data-currency> before first paint and starts the
+       country lookup as early as possible, so a price never flashes or shows twice. (Layout stability comes from
+       the CSS: every price spot always reserves the space of its longer variant.)
+       Each visitor sees exactly one price: "MX" means MXN; any other country means USD.
+       - Privacy: the lookup sends the visitor's IP address and this site's origin to GeoJS (get.geojs.io), plus the
+         technical data any browser request carries: User-Agent, language and, in Chromium, client-hint headers.
+         The browser adds the origin in an Origin header; no-referrer only drops the page path. No cookies are sent.
+       - No request when the browser signals Global Privacy Control, when a valid country under 7 days old is
+         cached in this browser, or when fetch or AbortController is missing. An older or invalid entry is removed,
+         and with Global Privacy Control any cached country is removed.
+       - While the lookup runs the state is "pending" and both price variants are invisible. At 1.5 s, or on any
+         error, non-200 status or invalid body, the page settles on MXN. It is decided once and never changes after.
+       - The request itself may run up to 10 s: a valid answer that arrives after the page settled is only cached,
+         so the next visit shows the right currency. At 10 s the request is aborted.
+       - Without JS there is no data-currency attribute and CSS shows MXN. -->
+  <script>
+    (function () {
+      var LOOKUP_URL = "https://get.geojs.io/v1/ip/country"; // plain-text answer, e.g. "MX\n"
+      var SETTLE_AFTER_MS = 1500;   // the page decides by then (MXN if no answer yet)
+      var ABORT_AFTER_MS = 10000;   // the request itself is cut off here, so a hostile slow stream can't run on
+      var CACHE_KEY = "country";
+      var CACHE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+      var COUNTRY_CODE = /^[A-Z]{2}$/;
+      var root = document.documentElement;
+
+      function isCountryCode(value) {
+        return typeof value === "string" && COUNTRY_CODE.test(value);
+      }
+
+      function currencyFor(country) {
+        return country === "MX" ? "mxn" : "usd";
+      }
+
+      // Only a pending page may be decided, so the first answer (or the timeout) wins and nothing flips later.
+      function settle(currency) {
+        if (root.dataset.currency === "pending") {
+          root.dataset.currency = currency;
+        }
+      }
+
+      // A usable entry is returned. An expired, malformed, future-dated or non-country entry is removed, so the
+      // country is kept at most 7 days, as the privacy notice says.
+      function readCachedCountry() {
+        var raw = null;
+        try {
+          raw = window.localStorage.getItem(CACHE_KEY);
+        } catch (error) {
+          return null; // Storage blocked: ignore the cache.
+        }
+        if (raw === null) {
+          return null;
+        }
+
+        var cached = null;
+        try {
+          cached = JSON.parse(raw);
+        } catch (error) {
+          cached = null; // Not JSON: removed below.
+        }
+        var age = cached ? Date.now() - cached.savedAt : NaN;
+        var fresh = age >= 0 && age < CACHE_MAX_AGE_MS; // false for a missing, invalid or future savedAt
+        if (fresh && isCountryCode(cached.country)) {
+          return cached.country;
+        }
+        forgetCachedCountry();
+        return null;
+      }
+
+      function forgetCachedCountry() {
+        try {
+          window.localStorage.removeItem(CACHE_KEY);
+        } catch (error) {
+          // Storage blocked: nothing to remove.
+        }
+      }
+
+      function cacheCountry(country) {
+        try {
+          window.localStorage.setItem(CACHE_KEY, JSON.stringify({ country: country, savedAt: Date.now() }));
+        } catch (error) {
+          // Storage blocked: the next visit looks the country up again.
+        }
+      }
+
+      // Global Privacy Control: no request, and no country kept in this browser either (even a fresh one).
+      if (window.navigator.globalPrivacyControl === true) {
+        forgetCachedCountry();
+        root.dataset.currency = "mxn";
+        return;
+      }
+
+      var cachedCountry = readCachedCountry();
+
+      if (cachedCountry) {
+        root.dataset.currency = currencyFor(cachedCountry);
+        return;
+      }
+
+      if (!window.fetch || !window.AbortController) {
+        root.dataset.currency = "mxn";
+        return;
+      }
+
+      root.dataset.currency = "pending";
+      var controller = new window.AbortController();
+
+      // Settle timeout over the whole exchange, a slow response body included. The request keeps running,
+      // so a late valid answer can still be cached for the next visit.
+      window.setTimeout(function () {
+        settle("mxn");
+      }, SETTLE_AFTER_MS);
+      window.setTimeout(function () {
+        controller.abort();
+      }, ABORT_AFTER_MS);
+
+      try {
+        window.fetch(LOOKUP_URL, { credentials: "omit", referrerPolicy: "no-referrer", signal: controller.signal })
+          .then(function (response) {
+            if (response.status !== 200) {
+              throw new Error("Country lookup status " + response.status);
+            }
+            return response.text();
+          })
+          .then(function (body) {
+            var country = String(body).trim();
+            if (!isCountryCode(country)) {
+              throw new Error("Country lookup returned an invalid code");
+            }
+            cacheCountry(country);         // also when it arrives after the page settled
+            settle(currencyFor(country));  // no-op once settled: the current page never changes
+          })
+          .catch(function () {
+            settle("mxn");
+          });
+      } catch (error) {
+        settle("mxn");
+      }
+    })();
+  </script>
+  <!-- The H1 is set in this face; it is the only font the page preloads. -->
+  <link rel="preload" href="fonts/newsreader-latin-opsz.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <!-- One WhatsApp glyph, reused by every booking button. Zero-size so it takes no space even without CSS. -->
+  <svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="site-header__inner">
+        <a class="brand" href="#inicio">
+          <span class="brand__name">Dra. Myrna Estela Rosas Uribe</span>
+          <span class="brand__title">Doctora en Psicología</span>
+        </a>
+        <nav class="site-nav" aria-label="Principal">
+          <ul class="site-nav__list" role="list">
+            <li><a href="#como-trabajo">Cómo trabajo</a></li>
+            <li><a href="#formacion">Formación</a></li>
+            <li><a href="#preguntas">Preguntas</a></li>
+            <li><a class="site-nav__book" href="#agenda">Agendar</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- 1. Hero -->
+    <section class="hero" id="inicio" aria-labelledby="titulo-inicio">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 id="titulo-inicio">No tienes que resolverlo a solas</h1>
+          <p class="lead">Psicoterapia en línea para personas, parejas y familias, en México y en el extranjero. Sesiones de 75 minutos con una Doctora en Psicología (UANL).</p>
+          <p class="caption hero__reasons">Ansiedad · depresión · duelo · pareja y familia · trauma</p>
+          <div class="booking" data-booking-hero>
+            <a class="button" href="https://wa.me/528111778185?text=Hola%2C%20doctora.%20Vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20hacerle%20unas%20preguntas%20antes%20de%20agendar." target="_blank" rel="noopener noreferrer">
+              <svg class="button__icon" aria-hidden="true" focusable="false"><use href="#icon-whatsapp"></use></svg>
+              <span>Agendar por WhatsApp</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span>
+            </a>
+            <!-- Price spot: both complete variants share one grid cell (see "Currency" in site.css). -->
+            <div class="price-variants">
+              <p class="caption price-variant" data-price="mxn">En línea · 75 min · <span class="nowrap">$2,400 MXN + IVA</span></p>
+              <p class="caption price-variant" data-price="usd" hidden>En línea · 75 min · <span class="nowrap">$160 USD</span></p>
+            </div>
+          </div>
+          <!-- Byline: on phones the large portrait sits below the first screen, so a small face crop goes beside the trust line.
+               Decorative duplicate of the portrait (alt=""). Hidden from 48em; lazy, so desktop never downloads it. -->
+          <div class="hero__byline">
+            <picture class="hero__byline-photo">
+              <source type="image/avif" srcset="img/portrait-byline-128.avif 2x, img/portrait-byline-192.avif 3x">
+              <img src="img/portrait-byline-128.jpg"
+                srcset="img/portrait-byline-128.jpg 2x, img/portrait-byline-192.jpg 3x"
+                width="64" height="64" alt="" loading="lazy" decoding="async">
+            </picture>
+            <p class="caption hero__trust">Más de 30 años de práctica clínica · Doctorado con honores, UANL</p>
+          </div>
+        </div>
+        <div class="hero__portrait">
+          <!-- Art direction. Below 48em: a 1:1 crop of the full photo width, shown edge to edge (eyes near the upper third,
+               bottom edge mid-forearm). From 48em: the 4:5 tall crop beside the text. Each source declares its own ratio. -->
+          <picture>
+            <source media="(max-width: 47.99em)" type="image/avif"
+              srcset="img/portrait-phone-640.avif 640w, img/portrait-phone-960.avif 960w, img/portrait-phone-1200.avif 1200w"
+              sizes="100vw" width="1200" height="1200">
+            <source media="(max-width: 47.99em)" type="image/jpeg"
+              srcset="img/portrait-phone-640.jpg 640w, img/portrait-phone-960.jpg 960w, img/portrait-phone-1200.jpg 1200w"
+              sizes="100vw" width="1200" height="1200">
+            <source type="image/avif"
+              srcset="img/portrait-tall-640.avif 640w, img/portrait-tall-960.avif 960w, img/portrait-tall-1200.avif 1200w"
+              sizes="(min-width: 78em) 460px, 38vw" width="640" height="800">
+            <img src="img/portrait-tall-640.jpg"
+              srcset="img/portrait-tall-640.jpg 640w, img/portrait-tall-960.jpg 960w, img/portrait-tall-1200.jpg 1200w"
+              sizes="(min-width: 78em) 460px, 38vw"
+              width="640" height="800"
+              alt="La Dra. Myrna Estela Rosas Uribe sonríe, sentada frente a su escritorio."
+              fetchpriority="high">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Motivos -->
+    <section class="section" id="motivos" aria-labelledby="titulo-motivos">
+      <div class="container">
+        <div class="section__grid">
+          <div class="section__head">
+            <p class="kicker">Motivos de consulta</p>
+            <h2 id="titulo-motivos">En qué puedo acompañarte</h2>
+            <p class="section__intro">Pedir ayuda también es cuidarte.</p>
+          </div>
+          <div class="section__body">
+            <!-- Same pattern as the Formación highlights: the reason, then the training that backs it. -->
+            <ul class="credential-list" role="list">
+              <li class="credential">
+                <p class="item-title">Ansiedad y depresión</p>
+                <p class="credential__detail">Especialización en Trastornos del Estado de Ánimo y Ansiedad · Premio a la Investigación 2009, UANL</p>
+              </li>
+              <li class="credential">
+                <p class="item-title">Duelo</p>
+                <p class="credential__detail">Diplomado en Tanatología</p>
+              </li>
+              <li class="credential">
+                <p class="item-title">Pareja y familia</p>
+                <p class="credential__detail">Especialidad en Terapia de Familia y Terapia Breve</p>
+              </li>
+              <li class="credential">
+                <p class="item-title">Trauma</p>
+                <p class="credential__detail">Entrenamiento en Psicoterapia EMDR</p>
+              </li>
+              <li class="credential">
+                <p class="item-title">Estrés y baja autoestima</p>
+                <p class="credential__detail">Enfoque: Terapia Cognitivo Conductual</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Cómo trabajo -->
+    <section class="section" id="como-trabajo" aria-labelledby="titulo-como-trabajo">
+      <div class="container">
+        <div class="section__grid">
+          <div class="section__head">
+            <p class="kicker">Cómo trabajo</p>
+            <h2 id="titulo-como-trabajo">Primero te escucho. Después trabajamos con método.</h2>
+          </div>
+          <div class="section__body">
+            <div class="feature-list">
+              <div class="feature">
+                <h3>75 minutos por sesión</h3>
+                <p>Tiempo para profundizar, sin prisas.</p>
+              </div>
+              <div class="feature">
+                <h3>Un enfoque a tu medida</h3>
+                <p>Combino Terapia Cognitivo Conductual, Terapia Breve, EMDR, Hipnosis Ericksoniana y Modificación de Conducta. Elijo según lo que necesitas, no al revés.</p>
+              </div>
+              <div class="feature">
+                <h3>Metas claras</h3>
+                <p>Con terapia breve acordamos metas concretas y trabajamos sobre ellas.</p>
+              </div>
+              <div class="feature">
+                <h3>Herramientas que se quedan contigo</h3>
+                <p>El objetivo es que te lleves recursos para tu vida diaria.</p>
+              </div>
+            </div>
+            <div class="booking">
+              <a class="button" href="https://wa.me/528111778185?text=Hola%2C%20doctora.%20Vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20hacerle%20unas%20preguntas%20antes%20de%20agendar." target="_blank" rel="noopener noreferrer">
+                <svg class="button__icon" aria-hidden="true" focusable="false"><use href="#icon-whatsapp"></use></svg>
+                <span>Agendar por WhatsApp</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span>
+              </a>
+              <p class="caption">Te respondo en 24 horas o menos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Formación -->
+    <section class="section" id="formacion" aria-labelledby="titulo-formacion">
+      <div class="container">
+        <div class="section__grid">
+          <div class="section__head">
+            <h2 id="titulo-formacion">Formación y trayectoria</h2>
+          </div>
+          <div class="section__body">
+            <ul class="credential-list" role="list">
+              <li class="credential">
+                <p class="item-title">Doctorado en Psicología</p>
+                <p class="credential__detail">Universidad Autónoma de Nuevo León (UANL). Primer lugar de la generación, con honores.</p>
+              </li>
+              <li class="credential">
+                <p class="item-title">Práctica clínica</p>
+                <p class="credential__detail">Más de 30 años.</p>
+              </li>
+              <li class="credential">
+                <p class="item-title">Premio a la Investigación 2009</p>
+                <p class="credential__detail">UANL, por investigación en ansiedad y depresión.</p>
+              </li>
+            </ul>
+
+            <!-- Native disclosure: collapsed by default, works without JS. The cédula line stays outside it. -->
+            <details class="disclosure">
+              <summary class="disclosure__toggle">Ver formación completa</summary>
+              <div class="study-group">
+                <h3>Otros estudios</h3>
+                <ul class="study-list" role="list">
+                  <li><span class="study__name">Estancia posdoctoral</span><span class="visually-hidden"> — </span><span class="study__place">Laboratorio de Ciencia Cognitiva, Facultad de Psicología, UANL</span></li>
+                  <li><span class="study__name">Maestría en Desarrollo del Sobredotado y Talentoso</span><span class="visually-hidden"> — </span><span class="study__place">Universidad de las Américas</span></li>
+                  <li><span class="study__name">Licenciatura en Psicología</span><span class="visually-hidden"> — </span><span class="study__place">Universidad Veracruzana</span></li>
+                </ul>
+              </div>
+
+              <div class="study-group">
+                <h3>Especialidades y diplomados</h3>
+                <ul class="study-list" role="list">
+                  <li><span class="study__name">Especialidad en Terapia de Familia y Terapia Breve</span><span class="visually-hidden"> — </span><span class="study__place">Centro de Atención Psicológica a la Familia, Xalapa</span></li>
+                  <li><span class="study__name">Diplomado en Terapia Breve</span><span class="visually-hidden"> — </span><span class="study__place">Instituto Mexicano de Terapias Breves, avalado por el Mental Research Institute (Palo Alto, California)</span></li>
+                  <li><span class="study__name">Entrenamiento en Psicoterapia EMDR</span><span class="visually-hidden"> — </span><span class="study__place">Instituto EMDR de México</span></li>
+                  <li><span class="study__name">Entrenamiento en Hipnosis Ericksoniana</span><span class="visually-hidden"> — </span><span class="study__place">Instituto Milton H. Erickson, Ciudad de México</span></li>
+                  <li><span class="study__name">Especialización en Trastornos del Estado de Ánimo y Ansiedad</span><span class="visually-hidden"> — </span><span class="study__place">Universidad de León e Instituto de Altos Estudios Universitarios, Barcelona</span></li>
+                  <li><span class="study__name">Diplomado en Tanatología</span><span class="visually-hidden"> — </span><span class="study__place">Ibero Monterrey</span></li>
+                  <li><span class="study__name">Diplomado en Neurociencia</span><span class="visually-hidden"> — </span><span class="study__place">Ibero Monterrey</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <p class="caption credentials-note">Cédulas profesionales 1646404 y 5362334 · Doctorado en Psicología, UANL · Verificable en el <a href="https://cedulaprofesional.sep.gob.mx/">Registro Nacional de Profesionistas</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Preguntas -->
+    <section class="section" id="preguntas" aria-labelledby="titulo-preguntas">
+      <div class="container">
+        <div class="section__grid">
+          <div class="section__head">
+            <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
+          </div>
+          <div class="section__body">
+            <div class="faq">
+              <div class="faq__item">
+                <h3>¿Qué incluye cada sesión?</h3>
+                <div class="price-variants">
+                  <p class="price-variant" data-price="mxn">75 minutos por videollamada, con el enfoque que mejor se ajuste a ti. <span class="nowrap">$2,400 MXN + IVA</span>, con factura.</p>
+                  <p class="price-variant" data-price="usd" hidden>75 minutos por videollamada, con el enfoque que mejor se ajuste a ti. <span class="nowrap">$160 USD</span>, con factura.</p>
+                </div>
+              </div>
+              <div class="faq__item">
+                <h3>¿Puedo deducir las sesiones?</h3>
+                <p>Sí, si presentas declaración anual en México: pagadas por transferencia y con factura (CFDI), son deducción personal (Ley del ISR, art. 151).</p>
+              </div>
+              <div class="faq__item">
+                <h3>¿Cómo es la terapia en línea?</h3>
+                <p>Todas mis consultas son por videollamada, en Zoom. Necesitas buena conexión, audífonos y un lugar privado. La terapia en línea no sustituye la atención de urgencia. Si en algún momento no es lo adecuado para ti, te lo diré y te orientaré hacia otra opción.</p>
+              </div>
+              <div class="faq__item">
+                <h3>¿Atiendes terapia de pareja en línea?</h3>
+                <p>Sí. Como todas mis consultas, es por videollamada en Zoom, en sesiones de 75 minutos. Tengo la Especialidad en Terapia de Familia y Terapia Breve.</p>
+              </div>
+              <div class="faq__item">
+                <h3>¿Es confidencial?</h3>
+                <p>Sí, con los límites que marca la ética profesional, como un riesgo para tu vida o la de alguien más. Más detalles en el <a href="aviso-de-privacidad.html">Aviso de privacidad</a>.</p>
+              </div>
+              <div class="faq__item">
+                <h3>¿Cuántas sesiones voy a necesitar?</h3>
+                <p>Depende de cada caso; sin conocerte no puedo darte un número. La idea es trabajar lo que te trajo, no que vengas para siempre.</p>
+              </div>
+              <div class="faq__item">
+                <h3>¿A quién atiendes?</h3>
+                <p>A personas, parejas y familias, en México y en el extranjero. Solo atiendo a mayores de edad. Ejerzo con cédula profesional mexicana; no tengo licencia para ejercer en otros países.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Agenda -->
+    <section class="section" id="agenda" aria-labelledby="titulo-agenda">
+      <div class="container">
+        <div class="section__grid">
+          <div class="section__head">
+            <h2 id="titulo-agenda">Agenda tu sesión</h2>
+            <div class="price">
+              <p class="kicker">Sesión de psicoterapia en línea</p>
+              <div class="price-variants">
+                <p class="price__amount price-variant" data-price="mxn">$2,400 MXN + IVA</p>
+                <p class="price__amount price-variant" data-price="usd" hidden>$160 USD</p>
+              </div>
+              <p class="price__meta">75 minutos · por videollamada · con factura</p>
+            </div>
+          </div>
+          <div class="section__body">
+            <h3>Qué pasa después</h3>
+            <ol class="steps" role="list">
+              <li><span><strong>Respuesta.</strong> Recibes respuesta en 24 horas o menos.</span></li>
+              <li><span><strong>Horario.</strong> Acordamos día y hora. Horario de consulta: martes a viernes, de 12:00 a 15:00 y de 17:00 a 20:00 (hora del centro de México).</span></li>
+              <li><span><strong>Pago.</strong> Por transferencia bancaria, hasta 2 horas antes de la sesión.</span></li>
+              <li><span><strong>Videollamada.</strong> Te conectas por Zoom a la hora acordada.</span></li>
+            </ol>
+            <div class="booking agenda__booking">
+              <a class="button" href="https://wa.me/528111778185?text=Hola%2C%20doctora.%20Vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20hacerle%20unas%20preguntas%20antes%20de%20agendar." target="_blank" rel="noopener noreferrer">
+                <svg class="button__icon" aria-hidden="true" focusable="false"><use href="#icon-whatsapp"></use></svg>
+                <span>Agendar por WhatsApp</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span>
+              </a>
+              <p class="caption">Se abre WhatsApp con un mensaje para preguntar antes de agendar. No necesitas explicar el motivo de consulta.</p>
+            </div>
+            <p class="caption agenda__policy">Cancelaciones: avísame con al menos 48 horas de anticipación. Si cancelas con menos tiempo, se cobra la sesión completa.</p>
+            <p class="notice">WhatsApp no es un canal de emergencias. En una emergencia, llama al 911 o a la Línea de la Vida: <a href="tel:8009112000" class="nowrap">800 911 2000</a>. Fuera de México, llama al número de emergencias de tu país.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile booking bar: last in main so it never interrupts reading order. -->
+    <div class="booking-bar" data-booking-bar>
+      <a class="button" href="https://wa.me/528111778185?text=Hola%2C%20doctora.%20Vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20hacerle%20unas%20preguntas%20antes%20de%20agendar." target="_blank" rel="noopener noreferrer">
+        <svg class="button__icon" aria-hidden="true" focusable="false"><use href="#icon-whatsapp"></use></svg>
+        <span>Agendar por WhatsApp</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <p><span class="site-footer__name">Dra. Myrna Estela Rosas Uribe</span> · Doctora en Psicología</p>
+          <p>Cédulas profesionales 1646404 y 5362334 · Doctorado en Psicología, UANL</p>
+          <p>Monterrey, N. L. · Consulta solo en línea</p>
+          <p>WhatsApp: +52 81 1177 8185</p>
+        </div>
+        <div>
+          <p>WhatsApp no es un canal de emergencias. En una emergencia: 911 o Línea de la Vida <a href="tel:8009112000" class="nowrap">800 911 2000</a>. Fuera de México: el número de emergencias de tu país.</p>
+          <p><a class="site-footer__link" href="aviso-de-privacidad.html">Aviso de privacidad</a></p>
+          <p>© 2026 Myrna Estela Rosas Uribe</p>
+        </div>
+        <!-- Short privacy notice (aviso simplificado), visible at load. Edit the text here.
+             Home page only: it describes the GeoJS lookup, which only this page makes. -->
+        <p class="site-footer__notice"><strong>Aviso de privacidad simplificado.</strong> Responsable: Dra. Myrna Estela Rosas Uribe, Ezcaray 110, La Rioja Privada Residencial, Monterrey, Nuevo León, C.P. 64988, México. Al cargar esta página, tu navegador envía tu IP y datos técnicos a GeoJS para conocer tu país y mostrarte el precio en pesos o dólares. No lo hace si envía Global Privacy Control o ya guarda un país de menos de 7 días. Si me escribes por WhatsApp, uso tu número, nombre y mensaje solo para responderte y agendar; ese contacto puede revelar datos de salud, que son sensibles. Ambas finalidades requieren tu consentimiento. Para limitarlas, activa Global Privacy Control, bloquea get.geojs.io o pídeme por WhatsApp (<span class="nowrap">+52 81 1177 8185</span>) borrar tus datos. <a href="aviso-de-privacidad.html">Aviso de privacidad integral</a>.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
