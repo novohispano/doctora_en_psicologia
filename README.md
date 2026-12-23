@@ -13,6 +13,7 @@ docs/                        Todo lo que se publica. GitHub Pages sirve esta car
   404.html                   Página "no encontrada". GitHub Pages la muestra en cualquier dirección que no existe.
   css/site.css               Todos los estilos del sitio.
   js/site.js                 Barra fija "Agendar por WhatsApp" en teléfonos (se oculta cuando otro botón de agendar está en pantalla).
+  js/ad-booking-message.js   Cambia el mensaje de WhatsApp cuando la visita llega del anuncio de Google (ver "Decisiones clave").
   fonts/                     Tipografía Newsreader y su licencia (OFL.txt).
   img/                       Retratos en AVIF y JPG, en varios tamaños, e imagen para compartir en redes (og-image.jpg).
   favicon*.png, favicon.ico, apple-touch-icon.png   Íconos del sitio.
@@ -176,6 +177,7 @@ La carpeta del artículo con "ó" se llama con la letra real (`cómo-…`). Wix 
 - **Solo en línea:** todas las sesiones son por videollamada en Zoom. La consulta tiene base en Monterrey, N. L.
 - **Solo adultos:** atiende únicamente a mayores de edad, a personas, parejas y familias, en México y en el extranjero.
 - **WhatsApp es el botón principal:** todos los botones "Agendar por WhatsApp" abren un chat con +52 81 1177 8185 y un mensaje ya escrito para preguntar antes de agendar. Los 4 botones de `index.html` y el de `404.html` usan el mismo enlace.
+- **Mensaje para quien llega del anuncio:** en Google Ads, el anuncio debe apuntar a `https://www.doctoraenpsicologia.com/?origen=anuncio`. Con esa dirección, los 4 botones de `index.html` abren WhatsApp con «Hola, doctora. Vi su anuncio en Google y quisiera hacerle unas preguntas antes de agendar.», así la doctora sabe que la persona viene del anuncio. Sin `?origen=anuncio`, con otro valor o sin JavaScript, abren con el mensaje de siempre. No instala ningún rastreador: no guarda nada en el navegador, no usa cookies, no hace peticiones y no lee los parámetros que Google agrega (como `gclid`). Por eso, si la persona sale de la página y vuelve sin `?origen=anuncio`, recibe el mensaje normal. El código está en `js/ad-booking-message.js`.
 - **Precios:** $2,400 MXN + IVA en México; $160 USD en otros países. Sesiones de 75 minutos, con factura.
 - **Cancelaciones:** con al menos 48 horas de anticipación; si se cancela con menos tiempo, se cobra la sesión completa.
 - **Respuesta:** en 24 horas o menos.
